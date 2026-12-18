@@ -1,0 +1,31 @@
+class RoomAgent:
+
+  def control(self, temp, brightness, occupied):
+  
+      if occupied == "no":
+         print("light: Off")
+         print("AC: Off")
+         print("Heater :Off")
+      else:
+         if brightness < 35:
+            print("light: On")
+         else:
+            print("light: Off")
+         if temp > 28:
+            print("AC: Cool")
+            print("heater: Off")
+         elif temp <20:
+            print("AC: Off")
+            print("heater: On")
+         else:
+            print("AC: Off")
+            print("heater: Off")
+
+agent = RoomAgent()
+
+temp = float(input("enter temperature:"))
+brightness = int(input("enter brightness:"))
+occupied = input("is the room occupied? (yes/no):")
+
+agent.control(temp, brightness, occupied)
+          

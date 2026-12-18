@@ -1,0 +1,34 @@
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+# Step 1: Load Titanic dataset
+data = pd.read_csv("Titanic-Dataset.csv")
+
+# Step 2: Remove duplicate rows
+data = data.drop_duplicates()
+
+# Step 3: Remove unnecessary columns
+data = data.drop(['PassengerId', 'Name', 'Ticket', 'Cabin'], axis=1)
+
+# Step 4: Handle missing values
+data['Age'] = data['Age'].fillna(data['Age'].median())
+data['Fare'] = data['Fare'].fillna(data['Fare'].median())
+data['Embarked'] = data['Embarked'].fillna(data['Embarked'].mode()[0])
+
+# Step 5: Separate input and output
+X = data.drop('Survived', axis=1)
+y = data['Survived']
+
+# Step 6: Convert categorical columns into numerical values
+X = pd.get_dummies(X, columns=['Sex', 'Embarked'], dtype=int)
+
+# Step 7: Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Step 8: Display results
+print("Training Data:", X_train.shape)
+print("Testing Data:", X_test.shape)
+print("Data Preprocessing Completed")

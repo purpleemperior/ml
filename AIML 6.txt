@@ -1,0 +1,38 @@
+
+
+facts = []
+
+n = int(input("Enter number of symptoms: "))
+
+for i in range(n):
+    symptom = input("Enter symptom: ").lower()
+    facts.append(symptom)
+
+# Define rules
+rules = [
+    (['fever', 'cough'], 'possible_respiratory_infection'),
+    (['possible_respiratory_infection', 'breathing difficulty'], 'seek_medical_attention'),
+    (['sneezing', 'runny nose'], 'possible_common_cold')
+]
+
+# Forward Chaining
+while True:
+
+    new_fact = False
+
+    for condition, result in rules:
+
+        if all(x in facts for x in condition):
+
+            if result not in facts:
+                facts.append(result)
+                new_fact = True
+
+    if new_fact == False:
+        break
+
+# Display conclusions
+print("\nAll Conclusions:")
+
+for fact in facts:
+    print(fact)

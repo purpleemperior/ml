@@ -1,0 +1,26 @@
+for i in range(4):
+
+     temp = float(input("enter temperature:"))
+     light = int(input("enter light intensity:"))
+     occupied = input("is room occupied?(yes/no):")
+
+     if occupied == "no":
+       print("light: Off")
+       print("AC: Off")
+       print("Heater: Off")
+     else:
+       if light < 40 :
+          print("light: On")
+       else:
+          print("light: Off")
+     if temp > 26:
+        print("AC: Cool")
+        print("Heater: Off")
+
+     elif temp < 22:
+        print("AC: Off")
+        print("Heater: ON")
+
+     else:
+        print("AC: Off")
+        print("Heater: Off")

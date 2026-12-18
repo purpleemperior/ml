@@ -1,0 +1,33 @@
+graph = {
+        'A': ['B','C'],
+        'B': ['D','E'],
+        'C': ['F'],
+        'D': [],
+        'E': ['G'],
+        'F': ['G'],
+        'G': []
+}
+
+visited = []
+count = 0
+
+def dfs(node, path):
+    
+    global count
+    visited.append(node)
+    count = count+1
+   
+    if node == 'G':
+       print("path:", path)
+       print("path length:", len(path)-1)
+       print("explored path:", count)
+       return True
+
+    for neighbour in graph[node]:
+       if neighbour not in visited:
+          if dfs (neighbour, path + [neighbour]):
+            return True
+
+    return False
+
+dfs('A',['A'])

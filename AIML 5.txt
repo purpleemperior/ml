@@ -1,0 +1,46 @@
+import heapq
+
+graph = {
+        'A': [('B',2), ('C', 4)],
+        'B': [('D',3), ('E', 2)],
+        'C': [('F',3)],
+        'D': [],
+        'E': [('G', 4)],
+        'F': [('G', 2)],
+        'G': []
+}
+
+heuristic = {
+         'A': 6,
+         'B': 5,
+         'C': 4,
+         'D': 6,
+         'E': 2,
+         'F': 2,
+         'G': 0
+}
+
+queue = [(heuristic['A'], 0, ['A'])]
+visited = []
+
+while queue:
+
+    h, cost, path = heapq.heappop(queue)
+    node = path[-1]
+
+    if node not in visited:
+
+        visited.append(node)
+
+        if node == 'G':
+            print("Path:", path)
+            print("Path Length:", cost)
+            break
+        for neighbour, weight in graph[node]:
+
+            if neighbour not in visited:
+                heapq.heappush(
+                    queue,
+                    (heuristic[neighbour], cost + weight,
+                     path + [neighbour])
+                )
